@@ -28,7 +28,7 @@ a{color:inherit}
 .hero{position:relative;height:100svh;min-height:560px;background:var(--gap);overflow:hidden}
 #mosaic{position:absolute;inset:-4px}
 .tile{position:absolute;overflow:hidden;background:var(--paper)}
-.face{position:absolute;inset:0;background-color:var(--paper);background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
 .face.top{z-index:2}.face.under{z-index:1}
 .tile.ink .face{filter:invert(1)}
 .tile.mark::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
@@ -128,9 +128,11 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <script>
 {
 /* ===== Settings ===== */
-// Score page images (your own scans) go in /scores. List them here.
+// Score pages for the mosaic: web-sized copies of original scores in /scores.
+// dense: true for full orchestral pages, shown at a larger zoom so the notes stay readable.
 // While this list is empty, generated sample pages are shown instead.
-const SCORES = [];
+const DENSE = [5,6,7,8,9,12,13,14];
+const SCORES = Array.from({length:24},(_,i)=>({src:`scores/${String(i+1).padStart(2,'0')}.jpg`,dense:DENSE.includes(i+1)}));
 // Waitlist form endpoint (e.g. a Formspree form URL). Empty = signups not open yet.
 const WAITLIST_ENDPOINT = '';
 
@@ -164,7 +166,8 @@ function samplePage(seed){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#f6f3ec"/>${g}</svg>`;
   return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
 }
-const pages=SCORES.length?SCORES.map(u=>`url("${u}")`):Array.from({length:6},(_,i)=>samplePage(i+3));
+// pages: {img, dense} ready to show. Real scans load in the background, a few first.
+const pages=SCORES.length?[]:Array.from({length:6},(_,i)=>({img:samplePage(i+3),dense:false}));
 
 /* ===== Mosaic ===== */
 const box=document.getElementById('mosaic');
@@ -173,11 +176,14 @@ const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.leng
 let tiles=[];
 
 function paint(face){
-  // show a fragment of a page: zoomed in, random spot
-  const zoom=pick([140,180,240,320,420]);
-  face.style.backgroundImage=pick(pages);
-  face.style.backgroundSize=zoom+'% auto';
-  face.style.backgroundPosition=`${rnd(0,100)}% ${rnd(0,100)}%`;
+  // show a fragment of a page: the page is drawn at a fixed pixel width,
+  // so notes have the same size in every tile; dense pages are drawn larger
+  if(!pages.length)return;
+  const p=pick(pages),w=Math.min(innerWidth,1400)/1400;
+  const size=(p.dense?rnd(1300,1900):rnd(800,1300))*Math.max(w,.6);
+  face.style.backgroundImage=p.img;
+  face.style.backgroundSize=Math.round(size)+'px auto';
+  face.style.backgroundPosition=`${rnd(8,92)}% ${rnd(6,94)}%`;
 }
 
 function build(){
@@ -217,6 +223,17 @@ function shift(){
 }
 
 build();
+if(SCORES.length){
+  const order=[...SCORES].sort(()=>Math.random()-.5);
+  const load=s=>new Promise(ok=>{const im=new Image();im.onload=()=>{pages.push({img:`url("${s.src}")`,dense:s.dense});ok()};im.onerror=ok;im.src=s.src});
+  // first few pages paint the whole mosaic, the rest arrive one by one after page load
+  Promise.all(order.slice(0,5).map(load)).then(()=>{
+    box.querySelectorAll('.face').forEach(paint);
+    const rest=order.slice(5);
+    const next=()=>rest.length&&load(rest.shift()).then(next);
+    if(document.readyState==='complete')next();else addEventListener('load',next);
+  });
+}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)});
 if(!still)setInterval(()=>{shift();if(Math.random()<.5)setTimeout(shift,rnd(150,600))},700);
 

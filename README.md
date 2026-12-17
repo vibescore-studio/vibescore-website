@@ -9,7 +9,7 @@ Plain static HTML, no build step. Hosted on GitHub Pages from the `main` branch;
 - `scores/` – web-sized images of original score pages used in the mosaic.
 
 ## Score images
-Add images (JPG or WebP, about 1600 px tall, under ~400 KB each) to `scores/` and list them in the `SCORES` array at the top of the script in `index.html`. While the list is empty, the page draws generated sample pages. Keep full-resolution originals out of this public repository.
+`scores/01.jpg` … `scores/24.jpg` are web-sized copies (2000 px tall, no metadata) of the author's original scores. They are listed in the `SCORES` array in `index.html`; numbers in `DENSE` mark full orchestral pages, which the mosaic shows at a larger zoom. Five pages load first, the rest load one by one after the page has loaded. Full-resolution originals stay in `scores/originals/`, which is gitignored and never committed.
 
 ## Waitlist
 Set `WAITLIST_ENDPOINT` in `index.html` to a form backend URL (e.g. Formspree). While it is empty, the form says signups open soon and sends nothing.
