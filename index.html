@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeScore.studio</title>
-<meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of handwritten-style score fragments slides and reveals new layers behind a black title block. Visitors read what the product does and can join the waitlist.">
-<meta name="description" content="Talk to your score – stay in the music. VibeScore.studio lets you edit MusicXML scores by voice, for Dorico, MuseScore and Sibelius.">
+<meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of fragments of original score pages slides and reveals new layers behind a black title block. Visitors read what the product does and can join the waitlist.">
+<meta name="description" content="Talk to your score – stay in the music. VibeScore.studio is an AI assistant for writing and editing digital scores by voice, alongside Dorico, MuseScore and Sibelius.">
 <meta property="og:title" content="VibeScore.studio">
 <meta property="og:description" content="Talk to your score – stay in the music.">
 <meta property="og:type" content="website">
@@ -59,6 +59,10 @@ form{display:flex;flex-wrap:wrap;gap:10px}
 form input{flex:1 1 240px;min-height:52px;padding:0 16px;font:16px Inter,sans-serif;border:2px solid #111;background:#f6f3ec;color:#111}
 form .btn{background:#111;color:#f6f3ec;min-height:52px}
 #msg{flex-basis:100%;margin:6px 0 0;min-height:1.5em;font-weight:500}
+.contact .wrap{padding-block:clamp(48px,7vw,88px);display:grid;gap:14px}
+.contact h2{font-size:clamp(32px,4.5vw,52px)}
+.contact p{margin:0;color:var(--mute);font-size:18px}
+.mail{font:700 clamp(22px,3vw,34px)/1.2 Archivo,Inter,sans-serif;font-stretch:80%;color:var(--fg);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px;overflow-wrap:anywhere;width:fit-content}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px;color:var(--mute);font-size:15px}
 footer nav{display:flex;gap:20px}
 footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--fg)}
@@ -72,7 +76,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
   <div class="card">
     <div class="brand"><i></i>VibeScore</div>
     <h1>Talk to your score – stay in the music.</h1>
-    <p>A voice assistant for music notation. Say what you want changed, and your score follows, so your hands stay on the instrument and your head stays in the music.</p>
+    <p>An AI assistant for writing and editing digital scores. Say what you want changed, and your score follows, so your hands stay on the instrument and your head stays in the music.</p>
     <a class="btn" href="#join">Join the waitlist</a>
   </div>
 </header>
@@ -82,14 +86,14 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="intro">
       <h2>Edit notation by speaking, not clicking.</h2>
       <div>
-        <p><b>VibeScore.studio</b> edits MusicXML scores from spoken instructions. Transpose a passage, fix a rhythm, add dynamics or articulations, all without hunting through menus.</p>
-        <p>It works with the notation software you already use: open the result in <b>Dorico</b>, <b>MuseScore</b> or <b>Sibelius</b> and keep going.</p>
+        <p><b>VibeScore.studio</b> is an AI assistant for composers, arrangers and copyists. Describe a change in plain musical language, such as transposing a passage, fixing a rhythm or adding dynamics, and it happens in your score, without hunting through menus.</p>
+        <p>It works alongside the notation software you already use: <b>Dorico</b>, <b>MuseScore</b> and <b>Sibelius</b>.</p>
       </div>
     </div>
     <div class="feats">
-      <div><h3>Talk</h3><p>Describe the change in plain words, the way you would tell a copyist.</p></div>
-      <div><h3>Keep your tools</h3><p>Built on MusicXML, the open format shared by Dorico, MuseScore and Sibelius.</p></div>
-      <div><h3>Stay private</h3><p>Our long-term goal is to run fully on your own computer. Your scores stay yours.</p></div>
+      <div><h3>Speaks music</h3><p>We are building our own speech model trained on musical vocabulary, so “divisi”, “sul pont.” and “up a minor third” are understood the way a copyist would.</p></div>
+      <div><h3>Keep your tools</h3><p>No new notation program to learn. VibeScore works with Dorico, MuseScore and Sibelius.</p></div>
+      <div><h3>Stays private</h3><p>Designed to run entirely on your own computer. Your scores never leave it.</p></div>
     </div>
     <div class="say" aria-label="Example commands">
       <span>“Transpose bars 12 to 16 up a minor third”</span>
@@ -114,6 +118,14 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     </div>
   </section>
 </main>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Questions? Want to work together?</h2>
+    <p>Composer, arranger, publisher, school or investor: we would love to hear from you.</p>
+    <a class="mail" href="mailto:contact@vibescore.studio">contact@vibescore.studio</a>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
