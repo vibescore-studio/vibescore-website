@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeScore.studio</title>
-<meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of handwritten-style score fragments slides and reveals new layers behind a black title block. Visitors read what the product does and can join the waitlist.">
-<meta name="description" content="Talk to your score – stay in the music. VibeScore.studio lets you edit MusicXML scores by voice, for Dorico, MuseScore and Sibelius.">
+<meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of fragments of original score pages slides and reveals new layers behind a black title block. Visitors read what the product does and can join the waitlist.">
+<meta name="description" content="Talk to your score – stay in the music. VibeScore.studio is building an AI assistant for writing and editing digital scores by voice, alongside Dorico, MuseScore and Sibelius.">
 <meta property="og:title" content="VibeScore.studio">
 <meta property="og:description" content="Talk to your score – stay in the music.">
 <meta property="og:type" content="website">
@@ -26,14 +26,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.55 Inter,system
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:72%;font-weight:850;line-height:1.02;margin:0}
 a{color:inherit}
 .hero{position:relative;height:100svh;min-height:560px;background:var(--gap);overflow:hidden}
-#mosaic{position:absolute;inset:-4px}
-.tile{position:absolute;overflow:hidden;background:var(--paper)}
+#mosaic{position:absolute;inset:-2px}
+.tile{position:absolute;overflow:hidden;background:var(--paper);transition:left 1.1s,top 1.1s,width 1.1s,height 1.1s;transition-timing-function:cubic-bezier(.7,0,.2,1)}
 .face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
 .face.top{z-index:2}.face.under{z-index:1}
 .tile.ink .face{filter:invert(1)}
 .tile.mark::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
 .card{position:absolute;z-index:5;left:clamp(16px,5vw,64px);bottom:clamp(16px,6vh,64px);max-width:min(640px,calc(100% - 32px));background:#111;color:#f6f3ec;padding:clamp(22px,4vw,44px)}
 .card .brand{font:600 15px/1 Inter,sans-serif;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.card .brand .dev{font-weight:500;color:#a9a49b;margin-left:6px;padding-left:12px;border-left:1px solid #4a4a4a}
 .card .brand i{width:12px;height:12px;background:var(--red);display:inline-block}
 .card h1{font-size:clamp(40px,7vw,84px)}
 .card p{margin:18px 0 24px;color:#cfcbc2;max-width:46ch}
@@ -48,7 +49,8 @@ a{color:inherit}
 .feats div{padding:24px 24px 8px 0}
 .feats h3{font-size:28px;margin-bottom:10px}
 .feats p{margin:0;color:var(--mute)}
-.say{margin-top:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:10px}
+.saylabel{margin:clamp(40px,6vw,72px) 0 0;color:var(--mute)}
+.say{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .say span{border:2px solid var(--fg);padding:10px 16px;font-weight:500}
 .say span:nth-child(3n+1){background:var(--fg);color:var(--bg)}
 .join{background:var(--red);color:#111}
@@ -59,20 +61,24 @@ form{display:flex;flex-wrap:wrap;gap:10px}
 form input{flex:1 1 240px;min-height:52px;padding:0 16px;font:16px Inter,sans-serif;border:2px solid #111;background:#f6f3ec;color:#111}
 form .btn{background:#111;color:#f6f3ec;min-height:52px}
 #msg{flex-basis:100%;margin:6px 0 0;min-height:1.5em;font-weight:500}
+.contact .wrap{padding-block:clamp(48px,7vw,88px);display:grid;gap:14px}
+.contact h2{font-size:clamp(32px,4.5vw,52px)}
+.contact p{margin:0;color:var(--mute);font-size:18px}
+.mail{font:700 clamp(22px,3vw,34px)/1.2 Archivo,Inter,sans-serif;font-stretch:80%;color:var(--fg);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px;overflow-wrap:anywhere;width:fit-content}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px;color:var(--mute);font-size:15px}
 footer nav{display:flex;gap:20px}
 footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--fg)}
 @media(max-width:820px){.intro,.join .wrap{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.face{transition:none}}
+@media(prefers-reduced-motion:reduce){.face,.tile{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div id="mosaic" aria-hidden="true"></div>
   <div class="card">
-    <div class="brand"><i></i>VibeScore.studio</div>
+    <div class="brand"><i></i>VibeScore<span class="dev">In development</span></div>
     <h1>Talk to your score – stay in the music.</h1>
-    <p>A voice assistant for music notation. Say what you want changed, and your score follows, so your hands stay on the instrument and your head stays in the music.</p>
+    <p>We are building an AI assistant for writing and editing digital scores. Say what you want changed, and your score will follow, so your hands stay on the instrument and your head stays in the music.</p>
     <a class="btn" href="#join">Join the waitlist</a>
   </div>
 </header>
@@ -82,15 +88,16 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="intro">
       <h2>Edit notation by speaking, not clicking.</h2>
       <div>
-        <p><b>VibeScore.studio</b> edits MusicXML scores from spoken instructions. Transpose a passage, fix a rhythm, add dynamics or articulations, all without hunting through menus.</p>
-        <p>It works with the notation software you already use: open the result in <b>Dorico</b>, <b>MuseScore</b> or <b>Sibelius</b> and keep going.</p>
+        <p><b>VibeScore.studio</b> is an AI assistant we are building for composers, arrangers and copyists. You will describe a change in plain musical language, such as transposing a passage, fixing a rhythm or adding dynamics, and it will happen in your score, without hunting through menus.</p>
+        <p>It is designed to work alongside the notation software you already use: <b>Dorico</b>, <b>MuseScore</b> and <b>Sibelius</b>.</p>
       </div>
     </div>
     <div class="feats">
-      <div><h3>Talk</h3><p>Describe the change in plain words, the way you would tell a copyist.</p></div>
-      <div><h3>Keep your tools</h3><p>Built on MusicXML, the open format shared by Dorico, MuseScore and Sibelius.</p></div>
-      <div><h3>Stay private</h3><p>Our long-term goal is to run fully on your own computer. Your scores stay yours.</p></div>
+      <div><h3>Speaks music</h3><p>We plan to train our own speech model on musical vocabulary, so that “divisi”, “sul pont.” and “up a minor third” are understood the way a copyist would understand them.</p></div>
+      <div><h3>Keep your tools</h3><p>No new notation program to learn: VibeScore is meant to work with Dorico, MuseScore and Sibelius.</p></div>
+      <div><h3>Stays private</h3><p>Our goal is for VibeScore to run entirely on your own computer, so your scores never leave it.</p></div>
     </div>
+    <p class="saylabel">Things you will be able to say:</p>
     <div class="say" aria-label="Example commands">
       <span>“Transpose bars 12 to 16 up a minor third”</span>
       <span>“Add a crescendo to the violas”</span>
@@ -104,7 +111,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="wrap">
       <div>
         <h2>Be the first to try it.</h2>
-        <p>Leave your email and we will write when early access opens. No spam, one click to leave.</p>
+        <p>VibeScore is in development. Leave your email and we will write when early access opens. No spam, one click to leave.</p>
       </div>
       <form id="wl" novalidate>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
@@ -114,6 +121,14 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     </div>
   </section>
 </main>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Questions? Want to work together?</h2>
+    <p>Composer, arranger, publisher, school or investor: we would love to hear from you.</p>
+    <a class="mail" href="mailto:contact@vibescore.studio">contact@vibescore.studio</a>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -128,11 +143,13 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <script>
 {
 /* ===== Settings ===== */
-// Score pages for the mosaic: web-sized copies of original scores in /scores.
-// dense: true for full orchestral pages, shown at a larger zoom so the notes stay readable.
+// Score pages for the mosaic: web-sized copies (1413x2000 px) of original scores in /scores.
+// SPACE is the distance between staff lines in each scan, in pixels (01.jpg first).
+// The mosaic zooms each page so staff lines land 7-10 screen pixels apart:
+// small, dense orchestral pages get more zoom, roomy pages less.
 // While this list is empty, generated sample pages are shown instead.
-const DENSE = [5,6,7,8,9,12,13,14];
-const SCORES = Array.from({length:24},(_,i)=>({src:`scores/${String(i+1).padStart(2,'0')}.jpg`,dense:DENSE.includes(i+1)}));
+const SPACE = [10,10,9,9.5,9,9,6,6,6,9,9,5,5,5,9.5,9.5,10,8,9.5,10,9.5,9,11,8];
+const SCORES = SPACE.map((space,i)=>({src:`scores/${String(i+1).padStart(2,'0')}.jpg`,space}));
 // Waitlist form endpoint (e.g. a Formspree form URL). Empty = signups not open yet.
 const WAITLIST_ENDPOINT = '';
 
@@ -166,8 +183,8 @@ function samplePage(seed){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#f6f3ec"/>${g}</svg>`;
   return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
 }
-// pages: {img, dense} ready to show. Real scans load in the background, a few first.
-const pages=SCORES.length?[]:Array.from({length:6},(_,i)=>({img:samplePage(i+3),dense:false}));
+// pages: {img, space} ready to show. Real scans load in the background, a few first.
+const pages=SCORES.length?[]:Array.from({length:6},(_,i)=>({img:samplePage(i+3)}));
 
 /* ===== Mosaic ===== */
 const box=document.getElementById('mosaic');
@@ -177,55 +194,122 @@ let tiles=[];
 
 function paint(face){
   // show a fragment of a page: the page is drawn at a fixed pixel width,
-  // so notes have the same size in every tile; dense pages are drawn larger
+  // so notes have a similar size in every tile
   if(!pages.length)return;
-  const p=pick(pages),w=Math.min(innerWidth,1400)/1400;
-  const size=(p.dense?rnd(1300,1900):rnd(800,1300))*Math.max(w,.6);
+  // zoom per page from its staff spacing, never more than 1.4x the scan
+  const p=pick(pages),w=Math.max(Math.min(innerWidth,1400)/1400,.7);
+  const zoom=p.space?Math.min(1.4,Math.max(.55,rnd(7,10)*w/p.space)):rnd(.9,1.6);
+  const size=p.space?1413*zoom:900*zoom;
   face.style.backgroundImage=p.img;
   face.style.backgroundSize=Math.round(size)+'px auto';
   face.style.backgroundPosition=`${rnd(8,92)}% ${rnd(6,94)}%`;
 }
 
+// The mosaic is a grid of unit cells covered by rectangular tiles of very
+// different sizes. Over time tiles split in two or merge with a neighbour of
+// the same edge length, so the grid itself keeps reshaping.
+let U=60,GAP=2,COLS=0,ROWS=0,TARGET=0;
+const MAXW=8,MAXH=8,MOVE=1200;
+// tile sizes in cells; tiles are kept close to square (at most 2:1)
+const S=[1,1,1,1,2,2,2,2,3,3,3,4,4,5,6];
+const ok=(w,h)=>Math.max(w,h)<=2*Math.min(w,h);
+
+function place(t){Object.assign(t.el.style,{left:t.x*U+'px',top:t.y*U+'px',width:t.w*U-GAP+'px',height:t.h*U-GAP+'px'})}
+function makeTile(t){
+  const el=document.createElement('div');
+  el.className='tile'+(Math.random()<.07?' ink':Math.random()<.05?' mark':'');
+  const a=document.createElement('div'),b=document.createElement('div');
+  a.className='face top';b.className='face under';paint(a);paint(b);
+  el.append(b,a);box.append(el);t.el=el;tiles.push(t);return t;
+}
+
 function build(){
   box.innerHTML='';tiles=[];
   const w=box.clientWidth,h=box.clientHeight;
-  const u=w<600?70:w<1100?96:120,gap=4;
-  const cols=Math.ceil(w/u),rows=Math.ceil(h/u);
-  const used=Array.from({length:rows},()=>Array(cols).fill(false));
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  U=w<600?34:w<1100?40:44;
+  COLS=Math.ceil(w/U);ROWS=Math.ceil(h/U);
+  const used=Array.from({length:ROWS},()=>Array(COLS).fill(false));
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     if(used[y][x])continue;
-    let cw=pick([1,1,2,2,3,4]),ch=pick([1,2,2,3]);
-    while(cw>1&&(x+cw>cols||used[y].slice(x,x+cw).some(Boolean)))cw--;
-    ch=Math.min(ch,rows-y);
+    const n=pick(S);
+    let cw=Math.max(1,n+pick([-1,0,0,0,1])),ch=n;
+    while(cw>1&&(x+cw>COLS||used[y].slice(x,x+cw).some(Boolean)))cw--;
+    ch=Math.min(ch,cw*2,ROWS-y);
+    while(ch>1&&used.slice(y,y+ch).some(r=>r.slice(x,x+cw).some(Boolean)))ch--;
     for(let j=0;j<ch;j++)for(let i=0;i<cw;i++)used[y+j][x+i]=true;
-    const t=document.createElement('div');
-    t.className='tile'+(Math.random()<.07?' ink':Math.random()<.05?' mark':'');
-    Object.assign(t.style,{left:x*u+'px',top:y*u+'px',width:cw*u-gap+'px',height:ch*u-gap+'px'});
-    const a=document.createElement('div'),b=document.createElement('div');
-    a.className='face top';b.className='face under';paint(a);paint(b);
-    t.append(b,a);box.append(t);tiles.push(t);
+    place(makeTile({x,y,w:cw,h:ch}));
   }
+  TARGET=tiles.length;
 }
 
+// cut a tile in two; the new part grows out of the cut line
+function split(t){
+  // cut across the longer side; a rectangle loses a square, a square is halved
+  if(t.w<2&&t.h<2)return false;
+  const vert=t.w>t.h||(t.w===t.h&&Math.random()<.5);
+  const len=vert?t.w:t.h,short=vert?t.h:t.w;
+  const k=len>short?(Math.random()<.5?short:len-short):Math.max(1,Math.round(len/2+pick([-1,0,0,1])));
+  if(k<1||k>=len)return false;
+  const n=vert?{x:t.x+k,y:t.y,w:t.w-k,h:t.h}:{x:t.x,y:t.y+k,w:t.w,h:t.h-k};
+  if(vert)t.w=k;else t.h=k;
+  makeTile(n);n.busy=t.busy=true;
+  const s=n.el.style;
+  Object.assign(s,{left:n.x*U+'px',top:n.y*U+'px',width:(vert?0:n.w*U-GAP)+'px',height:(vert?n.h*U-GAP:0)+'px'});
+  void n.el.offsetWidth;place(t);place(n);
+  setTimeout(()=>{n.busy=t.busy=false},MOVE);
+  return true;
+}
+
+// grow a tile over a neighbour that shares a whole edge with it
+function merge(t){
+  const b=tiles.find(o=>o!==t&&!o.busy&&(
+    (o.y===t.y&&o.h===t.h&&(o.x===t.x+t.w||o.x+o.w===t.x)&&t.w+o.w<=MAXW&&ok(t.w+o.w,t.h))||
+    (o.x===t.x&&o.w===t.w&&(o.y===t.y+t.h||o.y+o.h===t.y)&&t.h+o.h<=MAXH&&ok(t.w,t.h+o.h))));
+  if(!b)return false;
+  t.busy=b.busy=true;
+  const horiz=b.y===t.y&&b.h===t.h&&(b.x===t.x+t.w||b.x+b.w===t.x);
+  const nx=Math.min(t.x,b.x),ny=Math.min(t.y,b.y);
+  // the neighbour is squeezed against its far edge while the tile grows over it
+  const bs=b.el.style;
+  if(horiz){if(b.x>t.x)bs.left=(b.x+b.w)*U+'px';bs.width='0px'}
+  else{if(b.y>t.y)bs.top=(b.y+b.h)*U+'px';bs.height='0px'}
+  Object.assign(t,horiz?{x:nx,w:t.w+b.w}:{y:ny,h:t.h+b.h});place(t);
+  tiles.splice(tiles.indexOf(b),1);
+  setTimeout(()=>{b.el.remove();t.busy=false},MOVE);
+  return true;
+}
+
+function reshape(){
+  const free=tiles.filter(t=>!t.busy);if(!free.length)return;
+  // keep roughly the starting number of tiles: split when there are too few
+  const wantSplit=Math.random()<.5+(TARGET-tiles.length)/TARGET*3;
+  for(let i=0;i<6;i++){const t=pick(free);if(wantSplit?split(t):merge(t))return}
+}
 function shift(){
-  const t=pick(tiles);if(!t||t.busy)return;
-  t.busy=true;
-  const top=t.querySelector('.top'),under=t.querySelector('.under');
+  const t=pick(tiles);if(!t||t.busy||t.swap)return;
+  t.swap=true;
+  const top=t.el.querySelector('.top'),under=t.el.querySelector('.under');
   const dir=pick([[1,0],[-1,0],[0,1],[0,-1]]);
   top.style.transform=`translate(${dir[0]*101}%,${dir[1]*101}%)`;
   setTimeout(()=>{
     top.style.transition='none';top.className='face under';top.style.transform='';paint(top);
     under.className='face top';
     void top.offsetWidth;top.style.transition='';
-    if(Math.random()<.12){t.classList.toggle('ink')}
-    t.busy=false;
+    // colour changes: about 15% of swaps flip a tile between paper and black or red,
+    // while about 15% of tiles stay coloured over time
+    if(Math.random()<.5){
+      const c=t.el.classList;
+      if(c.contains('ink')||c.contains('mark'))c.remove('ink','mark');
+      else if(Math.random()<.176)c.add(Math.random()<.58?'ink':'mark');
+    }
+    t.swap=false;
   },1200);
 }
 
 build();
 if(SCORES.length){
   const order=[...SCORES].sort(()=>Math.random()-.5);
-  const load=s=>new Promise(ok=>{const im=new Image();im.onload=()=>{pages.push({img:`url("${s.src}")`,dense:s.dense});ok()};im.onerror=ok;im.src=s.src});
+  const load=s=>new Promise(ok=>{const im=new Image();im.onload=()=>{pages.push({img:`url("${s.src}")`,space:s.space});ok()};im.onerror=ok;im.src=s.src});
   // first few pages paint the whole mosaic, the rest arrive one by one after page load
   Promise.all(order.slice(0,5).map(load)).then(()=>{
     box.querySelectorAll('.face').forEach(paint);
@@ -235,7 +319,10 @@ if(SCORES.length){
   });
 }
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)});
-if(!still)setInterval(()=>{shift();if(Math.random()<.5)setTimeout(shift,rnd(150,600))},700);
+if(!still){
+  setInterval(()=>{shift();if(Math.random()<.5)setTimeout(shift,rnd(150,600))},800);
+  setInterval(()=>{reshape();if(Math.random()<.6)setTimeout(reshape,rnd(200,500))},650);
+}
 
 /* ===== Waitlist ===== */
 const form=document.getElementById('wl'),msg=document.getElementById('msg'),email=document.getElementById('email');
