@@ -70,7 +70,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <header class="hero">
   <div id="mosaic" aria-hidden="true"></div>
   <div class="card">
-    <div class="brand"><i></i>VibeScore.studio</div>
+    <div class="brand"><i></i>VibeScore</div>
     <h1>Talk to your score – stay in the music.</h1>
     <p>A voice assistant for music notation. Say what you want changed, and your score follows, so your hands stay on the instrument and your head stays in the music.</p>
     <a class="btn" href="#join">Join the waitlist</a>
@@ -194,8 +194,10 @@ function paint(face){
 // different sizes. Over time tiles split in two or merge with a neighbour of
 // the same edge length, so the grid itself keeps reshaping.
 let U=60,GAP=2,COLS=0,ROWS=0,TARGET=0;
-const MAXW=9,MAXH=7,MOVE=1200;
-const W=[1,1,1,1,1,2,2,2,3,3,4,5,7,9],H=[1,1,1,1,2,2,2,3,3,4,5,7];
+const MAXW=8,MAXH=8,MOVE=1200;
+// tile sizes in cells; tiles are kept close to square (at most 2:1)
+const S=[1,1,1,1,2,2,2,2,3,3,3,4,4,5,6];
+const ok=(w,h)=>Math.max(w,h)<=2*Math.min(w,h);
 
 function place(t){Object.assign(t.el.style,{left:t.x*U+'px',top:t.y*U+'px',width:t.w*U-GAP+'px',height:t.h*U-GAP+'px'})}
 function makeTile(t){
@@ -209,13 +211,15 @@ function makeTile(t){
 function build(){
   box.innerHTML='';tiles=[];
   const w=box.clientWidth,h=box.clientHeight;
-  U=w<600?36:w<1100?44:48;
+  U=w<600?34:w<1100?40:44;
   COLS=Math.ceil(w/U);ROWS=Math.ceil(h/U);
   const used=Array.from({length:ROWS},()=>Array(COLS).fill(false));
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     if(used[y][x])continue;
-    let cw=pick(W),ch=Math.min(pick(H),ROWS-y);
+    const n=pick(S);
+    let cw=Math.max(1,n+pick([-1,0,0,0,1])),ch=n;
     while(cw>1&&(x+cw>COLS||used[y].slice(x,x+cw).some(Boolean)))cw--;
+    ch=Math.min(ch,cw*2,ROWS-y);
     while(ch>1&&used.slice(y,y+ch).some(r=>r.slice(x,x+cw).some(Boolean)))ch--;
     for(let j=0;j<ch;j++)for(let i=0;i<cw;i++)used[y+j][x+i]=true;
     place(makeTile({x,y,w:cw,h:ch}));
@@ -225,9 +229,12 @@ function build(){
 
 // cut a tile in two; the new part grows out of the cut line
 function split(t){
-  const vert=t.w>1&&(t.h<2||Math.random()<.5);
-  if(!vert&&t.h<2)return false;
-  const len=vert?t.w:t.h,k=1+Math.floor(Math.random()*(len-1));
+  // cut across the longer side; a rectangle loses a square, a square is halved
+  if(t.w<2&&t.h<2)return false;
+  const vert=t.w>t.h||(t.w===t.h&&Math.random()<.5);
+  const len=vert?t.w:t.h,short=vert?t.h:t.w;
+  const k=len>short?(Math.random()<.5?short:len-short):Math.max(1,Math.round(len/2+pick([-1,0,0,1])));
+  if(k<1||k>=len)return false;
   const n=vert?{x:t.x+k,y:t.y,w:t.w-k,h:t.h}:{x:t.x,y:t.y+k,w:t.w,h:t.h-k};
   if(vert)t.w=k;else t.h=k;
   makeTile(n);n.busy=t.busy=true;
@@ -241,8 +248,8 @@ function split(t){
 // grow a tile over a neighbour that shares a whole edge with it
 function merge(t){
   const b=tiles.find(o=>o!==t&&!o.busy&&(
-    (o.y===t.y&&o.h===t.h&&(o.x===t.x+t.w||o.x+o.w===t.x)&&t.w+o.w<=MAXW)||
-    (o.x===t.x&&o.w===t.w&&(o.y===t.y+t.h||o.y+o.h===t.y)&&t.h+o.h<=MAXH)));
+    (o.y===t.y&&o.h===t.h&&(o.x===t.x+t.w||o.x+o.w===t.x)&&t.w+o.w<=MAXW&&ok(t.w+o.w,t.h))||
+    (o.x===t.x&&o.w===t.w&&(o.y===t.y+t.h||o.y+o.h===t.y)&&t.h+o.h<=MAXH&&ok(t.w,t.h+o.h))));
   if(!b)return false;
   t.busy=b.busy=true;
   const horiz=b.y===t.y&&b.h===t.h&&(b.x===t.x+t.w||b.x+b.w===t.x);
