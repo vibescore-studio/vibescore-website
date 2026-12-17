@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeScore.studio</title>
-<meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of fragments of original score pages slides and reveals new layers behind a black title block. Visitors read what the product does and can join the waitlist.">
+<meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of fragments of original score pages slides and reveals new layers behind a black title block. Visitors read what the product will do and find a contact address.">
 <meta name="description" content="Talk to your score – stay in the music. VibeScore.studio is building an AI assistant for writing and editing digital scores by voice, alongside Dorico, MuseScore and Sibelius.">
 <meta property="og:title" content="VibeScore.studio">
 <meta property="og:description" content="Talk to your score – stay in the music.">
@@ -53,22 +53,16 @@ a{color:inherit}
 .say{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .say span{border:2px solid var(--fg);padding:10px 16px;font-weight:500}
 .say span:nth-child(3n+1){background:var(--fg);color:var(--bg)}
-.join{background:var(--red);color:#111}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
-.join h2{font-size:clamp(38px,6vw,72px)}
-.join p{margin:16px 0 0;max-width:42ch}
-form{display:flex;flex-wrap:wrap;gap:10px}
-form input{flex:1 1 240px;min-height:52px;padding:0 16px;font:16px Inter,sans-serif;border:2px solid #111;background:#f6f3ec;color:#111}
-form .btn{background:#111;color:#f6f3ec;min-height:52px}
-#msg{flex-basis:100%;margin:6px 0 0;min-height:1.5em;font-weight:500}
 .contact .wrap{padding-block:clamp(48px,7vw,88px);display:grid;gap:14px}
 .contact h2{font-size:clamp(32px,4.5vw,52px)}
 .contact p{margin:0;color:var(--mute);font-size:18px}
+.contact .follow{margin-top:18px}
+.contact .follow a{color:var(--fg);font-weight:600}
 .mail{font:700 clamp(22px,3vw,34px)/1.2 Archivo,Inter,sans-serif;font-stretch:80%;color:var(--fg);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px;overflow-wrap:anywhere;width:fit-content}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px;color:var(--mute);font-size:15px}
 footer nav{display:flex;gap:20px}
 footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--fg)}
-@media(max-width:820px){.intro,.join .wrap{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.face,.tile{transition:none}}
 </style>
 </head>
@@ -79,7 +73,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="brand"><i></i>VibeScore<span class="dev">In development</span></div>
     <h1>Talk to your score – stay in the music.</h1>
     <p>We are building an AI assistant for writing and editing digital scores. Say what you want changed, and your score will follow, so your hands stay on the instrument and your head stays in the music.</p>
-    <a class="btn" href="#join">Join the waitlist</a>
+    <a class="btn" href="#contact">Get in touch</a>
   </div>
 </header>
 
@@ -107,26 +101,14 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     </div>
   </section>
 
-  <section class="join" id="join">
-    <div class="wrap">
-      <div>
-        <h2>Be the first to try it.</h2>
-        <p>VibeScore is in development. Leave your email and we will write when early access opens. No spam, one click to leave.</p>
-      </div>
-      <form id="wl" novalidate>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
-        <button class="btn" type="submit">Join the waitlist</button>
-        <p id="msg" role="status"></p>
-      </form>
-    </div>
-  </section>
 </main>
 
-<section class="contact">
+<section class="contact" id="contact">
   <div class="wrap">
-    <h2>Questions? Want to work together?</h2>
-    <p>Composer, arranger, publisher, school or investor: we would love to hear from you.</p>
+    <h2>Questions?</h2>
+    <p>Write to us:</p>
     <a class="mail" href="mailto:contact@vibescore.studio">contact@vibescore.studio</a>
+    <p class="follow">Follow our progress on <a href="https://www.linkedin.com/company/vibescore-studio/" rel="noopener">LinkedIn</a> and <a href="https://www.instagram.com/vibescore.studio/" rel="noopener">Instagram</a>.</p>
   </div>
 </section>
 
@@ -150,8 +132,6 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 // While this list is empty, generated sample pages are shown instead.
 const SPACE = [10,10,9,9.5,9,9,6,6,6,9,9,5,5,5,9.5,9.5,10,8,9.5,10,9.5,9,11,8];
 const SCORES = SPACE.map((space,i)=>({src:`scores/${String(i+1).padStart(2,'0')}.jpg`,space}));
-// Waitlist form endpoint (e.g. a Formspree form URL). Empty = signups not open yet.
-const WAITLIST_ENDPOINT = '';
 
 /* ===== Sample score pages (placeholders) ===== */
 function samplePage(seed){
@@ -226,7 +206,7 @@ function makeTile(t){
 function build(){
   box.innerHTML='';tiles=[];
   const w=box.clientWidth,h=box.clientHeight;
-  U=w<600?34:w<1100?40:44;
+  U=w<600?46:w<1100?56:64;
   COLS=Math.ceil(w/U);ROWS=Math.ceil(h/U);
   const used=Array.from({length:ROWS},()=>Array(COLS).fill(false));
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
@@ -324,19 +304,6 @@ if(!still){
   setInterval(()=>{reshape();if(Math.random()<.6)setTimeout(reshape,rnd(200,500))},650);
 }
 
-/* ===== Waitlist ===== */
-const form=document.getElementById('wl'),msg=document.getElementById('msg'),email=document.getElementById('email');
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!email.checkValidity()||!email.value){msg.textContent='Please enter a valid email address.';return}
-  if(!WAITLIST_ENDPOINT){msg.textContent='Signups open very soon. Follow us on LinkedIn or Instagram in the meantime.';return}
-  msg.textContent='Sending…';
-  try{
-    const r=await fetch(WAITLIST_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
-    if(!r.ok)throw 0;
-    msg.textContent='Thank you. You are on the list.';form.reset();
-  }catch{msg.textContent='Something went wrong. Please try again in a moment.'}
-});
 }
 </script>
 </body>
