@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeScore.studio</title>
 <meta name="claude:search" content="Landing page for VibeScore.studio, a voice assistant for editing music notation. A moving mosaic of fragments of original score pages slides and reveals new layers behind a black title block. Visitors read what the product does and can join the waitlist.">
-<meta name="description" content="Talk to your score – stay in the music. VibeScore.studio is an AI assistant for writing and editing digital scores by voice, alongside Dorico, MuseScore and Sibelius.">
+<meta name="description" content="Talk to your score – stay in the music. VibeScore.studio is building an AI assistant for writing and editing digital scores by voice, alongside Dorico, MuseScore and Sibelius.">
 <meta property="og:title" content="VibeScore.studio">
 <meta property="og:description" content="Talk to your score – stay in the music.">
 <meta property="og:type" content="website">
@@ -34,6 +34,7 @@ a{color:inherit}
 .tile.mark::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
 .card{position:absolute;z-index:5;left:clamp(16px,5vw,64px);bottom:clamp(16px,6vh,64px);max-width:min(640px,calc(100% - 32px));background:#111;color:#f6f3ec;padding:clamp(22px,4vw,44px)}
 .card .brand{font:600 15px/1 Inter,sans-serif;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.card .brand .dev{font-weight:500;color:#a9a49b;margin-left:6px;padding-left:12px;border-left:1px solid #4a4a4a}
 .card .brand i{width:12px;height:12px;background:var(--red);display:inline-block}
 .card h1{font-size:clamp(40px,7vw,84px)}
 .card p{margin:18px 0 24px;color:#cfcbc2;max-width:46ch}
@@ -48,7 +49,8 @@ a{color:inherit}
 .feats div{padding:24px 24px 8px 0}
 .feats h3{font-size:28px;margin-bottom:10px}
 .feats p{margin:0;color:var(--mute)}
-.say{margin-top:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;gap:10px}
+.saylabel{margin:clamp(40px,6vw,72px) 0 0;color:var(--mute)}
+.say{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .say span{border:2px solid var(--fg);padding:10px 16px;font-weight:500}
 .say span:nth-child(3n+1){background:var(--fg);color:var(--bg)}
 .join{background:var(--red);color:#111}
@@ -74,9 +76,9 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <header class="hero">
   <div id="mosaic" aria-hidden="true"></div>
   <div class="card">
-    <div class="brand"><i></i>VibeScore</div>
+    <div class="brand"><i></i>VibeScore<span class="dev">In development</span></div>
     <h1>Talk to your score – stay in the music.</h1>
-    <p>An AI assistant for writing and editing digital scores. Say what you want changed, and your score follows, so your hands stay on the instrument and your head stays in the music.</p>
+    <p>We are building an AI assistant for writing and editing digital scores. Say what you want changed, and your score will follow, so your hands stay on the instrument and your head stays in the music.</p>
     <a class="btn" href="#join">Join the waitlist</a>
   </div>
 </header>
@@ -86,15 +88,16 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="intro">
       <h2>Edit notation by speaking, not clicking.</h2>
       <div>
-        <p><b>VibeScore.studio</b> is an AI assistant for composers, arrangers and copyists. Describe a change in plain musical language, such as transposing a passage, fixing a rhythm or adding dynamics, and it happens in your score, without hunting through menus.</p>
-        <p>It works alongside the notation software you already use: <b>Dorico</b>, <b>MuseScore</b> and <b>Sibelius</b>.</p>
+        <p><b>VibeScore.studio</b> is an AI assistant we are building for composers, arrangers and copyists. You will describe a change in plain musical language, such as transposing a passage, fixing a rhythm or adding dynamics, and it will happen in your score, without hunting through menus.</p>
+        <p>It is designed to work alongside the notation software you already use: <b>Dorico</b>, <b>MuseScore</b> and <b>Sibelius</b>.</p>
       </div>
     </div>
     <div class="feats">
-      <div><h3>Speaks music</h3><p>We are building our own speech model trained on musical vocabulary, so “divisi”, “sul pont.” and “up a minor third” are understood the way a copyist would.</p></div>
-      <div><h3>Keep your tools</h3><p>No new notation program to learn. VibeScore works with Dorico, MuseScore and Sibelius.</p></div>
-      <div><h3>Stays private</h3><p>Designed to run entirely on your own computer. Your scores never leave it.</p></div>
+      <div><h3>Speaks music</h3><p>We plan to train our own speech model on musical vocabulary, so that “divisi”, “sul pont.” and “up a minor third” are understood the way a copyist would understand them.</p></div>
+      <div><h3>Keep your tools</h3><p>No new notation program to learn: VibeScore is meant to work with Dorico, MuseScore and Sibelius.</p></div>
+      <div><h3>Stays private</h3><p>Our goal is for VibeScore to run entirely on your own computer, so your scores never leave it.</p></div>
     </div>
+    <p class="saylabel">Things you will be able to say:</p>
     <div class="say" aria-label="Example commands">
       <span>“Transpose bars 12 to 16 up a minor third”</span>
       <span>“Add a crescendo to the violas”</span>
@@ -108,7 +111,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="wrap">
       <div>
         <h2>Be the first to try it.</h2>
-        <p>Leave your email and we will write when early access opens. No spam, one click to leave.</p>
+        <p>VibeScore is in development. Leave your email and we will write when early access opens. No spam, one click to leave.</p>
       </div>
       <form id="wl" novalidate>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required>
