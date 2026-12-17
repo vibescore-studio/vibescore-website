@@ -179,8 +179,9 @@ function paint(face){
   // show a fragment of a page: the page is drawn at a fixed pixel width,
   // so notes have the same size in every tile; dense pages are drawn larger
   if(!pages.length)return;
+  // never draw a page wider than its scan (1413 px), so it is not blown up and blurred
   const p=pick(pages),w=Math.min(innerWidth,1400)/1400;
-  const size=(p.dense?rnd(1300,1900):rnd(800,1300))*Math.max(w,.6);
+  const size=Math.min(1413,(p.dense?rnd(1150,1413):rnd(650,1000))*Math.max(w,.6));
   face.style.backgroundImage=p.img;
   face.style.backgroundSize=Math.round(size)+'px auto';
   face.style.backgroundPosition=`${rnd(8,92)}% ${rnd(6,94)}%`;
