@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.55 Inter,system
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:72%;font-weight:850;line-height:1.02;margin:0}
 a{color:inherit}
 .hero{position:relative;height:100svh;min-height:560px;background:var(--gap);overflow:hidden}
-#mosaic{position:absolute;inset:-4px}
+#mosaic{position:absolute;inset:-2px}
 .tile{position:absolute;overflow:hidden;background:var(--paper);transition:left 1.1s,top 1.1s,width 1.1s,height 1.1s;transition-timing-function:cubic-bezier(.7,0,.2,1)}
 .face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
 .face.top{z-index:2}.face.under{z-index:1}
@@ -193,7 +193,7 @@ function paint(face){
 // The mosaic is a grid of unit cells covered by rectangular tiles of very
 // different sizes. Over time tiles split in two or merge with a neighbour of
 // the same edge length, so the grid itself keeps reshaping.
-let U=60,GAP=4,COLS=0,ROWS=0,TARGET=0;
+let U=60,GAP=2,COLS=0,ROWS=0,TARGET=0;
 const MAXW=9,MAXH=7,MOVE=1200;
 const W=[1,1,1,1,1,2,2,2,3,3,4,5,7,9],H=[1,1,1,1,2,2,2,3,3,4,5,7];
 
@@ -273,7 +273,13 @@ function shift(){
     top.style.transition='none';top.className='face under';top.style.transform='';paint(top);
     under.className='face top';
     void top.offsetWidth;top.style.transition='';
-    if(Math.random()<.12){t.el.classList.toggle('ink')}
+    // colour changes: about 15% of swaps flip a tile between paper and black or red,
+    // while about 15% of tiles stay coloured over time
+    if(Math.random()<.5){
+      const c=t.el.classList;
+      if(c.contains('ink')||c.contains('mark'))c.remove('ink','mark');
+      else if(Math.random()<.176)c.add(Math.random()<.58?'ink':'mark');
+    }
     t.swap=false;
   },1200);
 }
