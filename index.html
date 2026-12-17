@@ -128,11 +128,13 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <script>
 {
 /* ===== Settings ===== */
-// Score pages for the mosaic: web-sized copies of original scores in /scores.
-// dense: true for full orchestral pages, shown at a larger zoom so the notes stay readable.
+// Score pages for the mosaic: web-sized copies (1413x2000 px) of original scores in /scores.
+// SPACE is the distance between staff lines in each scan, in pixels (01.jpg first).
+// The mosaic zooms each page so staff lines land 7-10 screen pixels apart:
+// small, dense orchestral pages get more zoom, roomy pages less.
 // While this list is empty, generated sample pages are shown instead.
-const DENSE = [5,6,7,8,9,12,13,14];
-const SCORES = Array.from({length:24},(_,i)=>({src:`scores/${String(i+1).padStart(2,'0')}.jpg`,dense:DENSE.includes(i+1)}));
+const SPACE = [10,10,9,9.5,9,9,6,6,6,9,9,5,5,5,9.5,9.5,10,8,9.5,10,9.5,9,11,8];
+const SCORES = SPACE.map((space,i)=>({src:`scores/${String(i+1).padStart(2,'0')}.jpg`,space}));
 // Waitlist form endpoint (e.g. a Formspree form URL). Empty = signups not open yet.
 const WAITLIST_ENDPOINT = '';
 
@@ -166,8 +168,8 @@ function samplePage(seed){
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="#f6f3ec"/>${g}</svg>`;
   return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
 }
-// pages: {img, dense} ready to show. Real scans load in the background, a few first.
-const pages=SCORES.length?[]:Array.from({length:6},(_,i)=>({img:samplePage(i+3),dense:false}));
+// pages: {img, space} ready to show. Real scans load in the background, a few first.
+const pages=SCORES.length?[]:Array.from({length:6},(_,i)=>({img:samplePage(i+3)}));
 
 /* ===== Mosaic ===== */
 const box=document.getElementById('mosaic');
@@ -177,11 +179,12 @@ let tiles=[];
 
 function paint(face){
   // show a fragment of a page: the page is drawn at a fixed pixel width,
-  // so notes have the same size in every tile; dense pages are drawn larger
+  // so notes have a similar size in every tile
   if(!pages.length)return;
-  // never draw a page wider than its scan (1413 px), so it is not blown up and blurred
-  const p=pick(pages),w=Math.min(innerWidth,1400)/1400;
-  const size=Math.min(1413,(p.dense?rnd(1150,1413):rnd(650,1000))*Math.max(w,.6));
+  // zoom per page from its staff spacing, never more than 1.4x the scan
+  const p=pick(pages),w=Math.max(Math.min(innerWidth,1400)/1400,.7);
+  const zoom=p.space?Math.min(1.4,Math.max(.55,rnd(7,10)*w/p.space)):rnd(.9,1.6);
+  const size=p.space?1413*zoom:900*zoom;
   face.style.backgroundImage=p.img;
   face.style.backgroundSize=Math.round(size)+'px auto';
   face.style.backgroundPosition=`${rnd(8,92)}% ${rnd(6,94)}%`;
@@ -226,7 +229,7 @@ function shift(){
 build();
 if(SCORES.length){
   const order=[...SCORES].sort(()=>Math.random()-.5);
-  const load=s=>new Promise(ok=>{const im=new Image();im.onload=()=>{pages.push({img:`url("${s.src}")`,dense:s.dense});ok()};im.onerror=ok;im.src=s.src});
+  const load=s=>new Promise(ok=>{const im=new Image();im.onload=()=>{pages.push({img:`url("${s.src}")`,space:s.space});ok()};im.onerror=ok;im.src=s.src});
   // first few pages paint the whole mosaic, the rest arrive one by one after page load
   Promise.all(order.slice(0,5).map(load)).then(()=>{
     box.querySelectorAll('.face').forEach(paint);
