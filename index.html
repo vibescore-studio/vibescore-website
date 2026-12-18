@@ -37,8 +37,8 @@ a{color:inherit}
 .tile.mark::after{opacity:.9}
 .card{position:absolute;z-index:5;left:clamp(16px,5vw,64px);bottom:clamp(16px,6vh,64px);max-width:min(760px,calc(100% - 32px));background:var(--navy);color:#f6f3ec;padding:clamp(22px,4vw,44px)}
 .card .brand{font:600 15px/1 Inter,sans-serif;margin-bottom:18px;display:flex;gap:10px;align-items:center}
-.card .brand .dev{font-weight:500;color:#a9b2c6;margin-left:6px;padding-left:12px;border-left:1px solid #3d4a6b}
-.card .brand i{width:12px;height:12px;background:var(--red);display:inline-block}
+.card .brand .dev{white-space:nowrap;font-weight:500;color:#a9b2c6;margin-left:6px;padding-left:12px;border-left:1px solid #3d4a6b}
+.card .brand .logo{height:clamp(44px,5.4vw,76px);width:auto;display:block;margin:-8px 0 -4px -6px}
 .card h1{font-size:clamp(30px,5.4vw,76px)}
 .card h1 span{display:block;white-space:nowrap}
 .card h1 .l2{padding-left:1.1em}
@@ -60,6 +60,7 @@ a{color:inherit}
 .say{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .say span{border:2px solid var(--fg);padding:10px 16px;font-weight:500}
 .say span:nth-child(3n+1){background:var(--fg);color:var(--bg)}
+.say span.m{background:var(--red);border-color:var(--red);color:#fff}
 .contact .wrap{padding-block:clamp(48px,7vw,88px);display:grid;gap:14px}
 .contact h2{font-size:clamp(32px,4.5vw,52px)}
 .contact p{margin:0;color:var(--mute);font-size:18px}
@@ -68,6 +69,9 @@ a{color:inherit}
 .mail{font:700 clamp(22px,3vw,34px)/1.2 Archivo,Inter,sans-serif;font-stretch:80%;color:var(--fg);text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px;overflow-wrap:anywhere;width:fit-content}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px;color:var(--mute);font-size:15px}
 footer nav{display:flex;gap:20px}
+footer .wrap{align-items:center}
+footer .legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+footer .flogo{height:34px;width:auto}
 footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--fg)}
 @media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
 /* phones: a smaller title card so the score mosaic, not black, fills the first screen;
@@ -76,6 +80,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
   .hero{height:82svh;min-height:520px}
   .card{padding:20px 20px 22px;bottom:20px}
   .card .brand{margin-bottom:12px}
+  .card .brand .logo{height:34px}
   .card h1{font-size:clamp(24px,7.6vw,34px)}
   .card p{display:none}
   .card .btn{margin-top:16px;min-height:44px;padding:0 18px}
@@ -87,7 +92,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <header class="hero">
   <div id="mosaic" aria-hidden="true"></div>
   <div class="card">
-    <div class="brand"><i></i>VibeScore<span class="dev">In development</span></div>
+    <div class="brand"><img class="logo" src="logo-light.png" alt="VibeScore" width="1000" height="223"><span class="dev">In development</span></div>
     <h1><span>Talk to your score</span><span class="l2">– stay in the music!</span></h1>
     <p>We are building an AI assistant for writing and editing digital scores. Say what you want changed, and your score will follow, so your hands stay on the instrument and your head stays in the music.</p>
     <a class="btn" href="#contact">Get in touch</a>
@@ -112,14 +117,14 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="say" aria-label="Example commands">
       <span><b>Clarinet</b> · bars 12–16 · one octave up</span>
       <span><b>Bassoon</b> · bar 14 · dotted rhythm</span>
-      <span><b>Violas</b> · bars 20–24 · crescendo from <i>p</i> to <i>f</i></span>
+      <span class="m"><b>Violas</b> · bars 20–24 · crescendo from <i>p</i> to <i>f</i></span>
       <span><b>Flute</b> · bar 32 · fermata on the last note</span>
       <span><b>Strings</b> · bars 40–48 · pizzicato</span>
     </div>
     <p class="saylabel sub">And for the whole score:</p>
     <div class="say" aria-label="Example layout commands">
       <span>Dynamics 3 pt larger</span>
-      <span>Hide empty staves</span>
+      <span class="m">Hide empty staves</span>
       <span>Bar numbers on every system</span>
     </div>
     <p class="saylabel sub">Later, you will simply talk to it, the way you would dictate to your own copyist:</p>
@@ -141,7 +146,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 
 <footer>
   <div class="wrap">
-    <span>© 2026 VibeScore P.S.A. · Łódź, Poland</span>
+    <span class="legal"><img class="flogo" src="logo.png" alt="VibeScore" width="1000" height="223" loading="lazy">© 2026 VibeScore P.S.A. · Łódź, Poland</span>
     <nav>
       <a href="https://www.linkedin.com/company/vibescore-studio/" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/vibescore.studio/" rel="noopener">Instagram</a>
