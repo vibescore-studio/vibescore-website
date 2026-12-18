@@ -27,10 +27,11 @@ a{color:inherit}
 .hero{position:relative;height:100svh;min-height:560px;background:var(--gap);overflow:hidden}
 #mosaic{position:absolute;inset:-2px}
 .tile{position:absolute;overflow:hidden;background:var(--paper);transition:left 1.1s,top 1.1s,width 1.1s,height 1.1s;transition-timing-function:cubic-bezier(.7,0,.2,1)}
-.face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1),filter .8s ease}
 .face.top{z-index:2}.face.under{z-index:1}
 .tile.ink .face{filter:invert(1)}
-.tile.mark::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+.tile::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.tile.mark::after{opacity:.9}
 .card{position:absolute;z-index:5;left:clamp(16px,5vw,64px);bottom:clamp(16px,6vh,64px);max-width:min(640px,calc(100% - 32px));background:#111;color:#f6f3ec;padding:clamp(22px,4vw,44px)}
 .card .brand{font:600 15px/1 Inter,sans-serif;margin-bottom:18px;display:flex;gap:10px;align-items:center}
 .card .brand .dev{font-weight:500;color:#a9a49b;margin-left:6px;padding-left:12px;border-left:1px solid #4a4a4a}
@@ -49,6 +50,8 @@ a{color:inherit}
 .feats h3{font-size:28px;margin-bottom:10px}
 .feats p{margin:0;color:var(--mute)}
 .saylabel{margin:clamp(40px,6vw,72px) 0 0;color:var(--mute)}
+.saylabel.sub{margin-top:28px}
+.saylabel b{color:var(--fg)}
 .say{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .say span{border:2px solid var(--fg);padding:10px 16px;font-weight:500}
 .say span:nth-child(3n+1){background:var(--fg);color:var(--bg)}
@@ -91,22 +94,32 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="intro">
       <h2>Edit notation by speaking, not clicking.</h2>
       <div>
-        <p><b>VibeScore.studio</b> is an AI assistant we are building for composers, arrangers and copyists. You will describe a change in plain musical language, such as transposing a passage, fixing a rhythm or adding dynamics, and it will happen in your score, without hunting through menus.</p>
+        <p><b>VibeScore.studio</b> is an AI assistant we are building for composers, arrangers and copyists. You will say what you want changed, such as transposing a passage, fixing a rhythm or adding dynamics, and it will happen in your score, without hunting through menus.</p>
         <p>It is designed to work alongside the notation software you already use: <b>Dorico</b>, <b>MuseScore</b> and <b>Sibelius</b>.</p>
       </div>
     </div>
     <div class="feats">
-      <div><h3>Speaks music</h3><p>We plan to train our own speech model on musical vocabulary, so that “divisi”, “sul pont.” and “up a minor third” are understood the way a copyist would understand them.</p></div>
+      <div><h3>No guesswork</h3><p>We are building a closed model grounded in professional notation and orchestration literature. It is meant to act only on commands it fully understands and to ask rather than guess, so nothing in your score changes by accident.</p></div>
       <div><h3>Keep your tools</h3><p>No new notation program to learn: VibeScore is meant to work with Dorico, MuseScore and Sibelius.</p></div>
       <div><h3>Stays private</h3><p>Our goal is for VibeScore to run entirely on your own computer, so your scores never leave it.</p></div>
     </div>
-    <p class="saylabel">Things you will be able to say:</p>
+    <p class="saylabel">We will start with short, precise commands: <b>who</b>, <b>where</b>, <b>what</b>.</p>
     <div class="say" aria-label="Example commands">
-      <span>“Transpose bars 12 to 16 up a minor third”</span>
-      <span>“Add a crescendo to the violas”</span>
-      <span>“Make the last note a fermata”</span>
-      <span>“Swap the flute and oboe lines”</span>
-      <span>“Staccato on every eighth note in bar 8”</span>
+      <span><b>Clarinet</b> · bars 12–16 · one octave up</span>
+      <span><b>Bassoon</b> · bar 14 · dotted rhythm</span>
+      <span><b>Violas</b> · bars 20–24 · crescendo from <i>p</i> to <i>f</i></span>
+      <span><b>Flute</b> · bar 32 · fermata on the last note</span>
+      <span><b>Strings</b> · bars 40–48 · pizzicato</span>
+    </div>
+    <p class="saylabel sub">And for the whole score:</p>
+    <div class="say" aria-label="Example layout commands">
+      <span>Dynamics 3 pt larger</span>
+      <span>Hide empty staves</span>
+      <span>Bar numbers on every system</span>
+    </div>
+    <p class="saylabel sub">Later, you will simply talk to it, the way you would dictate to your own copyist:</p>
+    <div class="say" aria-label="Example conversation">
+      <span>“Take the flutes and oboes from bar 30 to the end of the section and move everything an octave lower.”</span>
     </div>
   </section>
 
@@ -294,6 +307,16 @@ function shift(){
     t.swap=false;
   },1200);
 }
+// colour hops: every so often one coloured tile fades back to paper and a random
+// paper tile takes the colour, so colour keeps moving around the grid while the
+// share of coloured tiles stays the same
+function hop(){
+  const coloured=tiles.filter(t=>t.el.classList.contains('ink')||t.el.classList.contains('mark'));
+  const plain=tiles.filter(t=>!t.swap&&!coloured.includes(t));
+  if(!plain.length)return;
+  if(coloured.length){const c=pick(coloured);c.el.classList.remove('ink','mark')}
+  pick(plain).el.classList.add(Math.random()<.58?'ink':'mark');
+}
 
 build();
 if(SCORES.length){
@@ -311,6 +334,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)}
 if(!still){
   setInterval(()=>{shift();if(Math.random()<.5)setTimeout(shift,rnd(150,600))},800);
   setInterval(()=>{reshape();if(Math.random()<.6)setTimeout(reshape,rnd(200,500))},650);
+  setInterval(hop,3500);
 }
 
 }
