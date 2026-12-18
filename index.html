@@ -50,6 +50,8 @@ a{color:inherit}
 .feats h3{font-size:28px;margin-bottom:10px}
 .feats p{margin:0;color:var(--mute)}
 .saylabel{margin:clamp(40px,6vw,72px) 0 0;color:var(--mute)}
+.saylabel.sub{margin-top:28px}
+.saylabel b{color:var(--fg)}
 .say{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
 .say span{border:2px solid var(--fg);padding:10px 16px;font-weight:500}
 .say span:nth-child(3n+1){background:var(--fg);color:var(--bg)}
@@ -92,22 +94,28 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
     <div class="intro">
       <h2>Edit notation by speaking, not clicking.</h2>
       <div>
-        <p><b>VibeScore.studio</b> is an AI assistant we are building for composers, arrangers and copyists. You will describe a change in plain musical language, such as transposing a passage, fixing a rhythm or adding dynamics, and it will happen in your score, without hunting through menus.</p>
+        <p><b>VibeScore.studio</b> is an AI assistant we are building for composers, arrangers and copyists. You will name the instrument, the bars and the change, such as transposing a passage, fixing a rhythm or adding dynamics, and it will happen in your score, without hunting through menus.</p>
         <p>It is designed to work alongside the notation software you already use: <b>Dorico</b>, <b>MuseScore</b> and <b>Sibelius</b>.</p>
       </div>
     </div>
     <div class="feats">
-      <div><h3>Speaks music</h3><p>We plan to train our own speech model on musical vocabulary, so that “divisi”, “sul pont.” and “up a minor third” are understood the way a copyist would understand them.</p></div>
+      <div><h3>No guesswork</h3><p>We are building a closed model grounded in professional notation and orchestration literature. It is meant to act only on commands it fully understands and to ask rather than guess, so nothing in your score changes by accident.</p></div>
       <div><h3>Keep your tools</h3><p>No new notation program to learn: VibeScore is meant to work with Dorico, MuseScore and Sibelius.</p></div>
       <div><h3>Stays private</h3><p>Our goal is for VibeScore to run entirely on your own computer, so your scores never leave it.</p></div>
     </div>
-    <p class="saylabel">Things you will be able to say:</p>
+    <p class="saylabel">Every command will follow the same order: <b>who</b>, <b>where</b>, <b>what</b>.</p>
     <div class="say" aria-label="Example commands">
-      <span>“Transpose bars 12 to 16 up a minor third”</span>
-      <span>“Add a crescendo to the violas”</span>
-      <span>“Make the last note a fermata”</span>
-      <span>“Swap the flute and oboe lines”</span>
-      <span>“Staccato on every eighth note in bar 8”</span>
+      <span><b>Clarinet</b> · bars 12–16 · one octave up</span>
+      <span><b>Bassoon</b> · bar 14 · dotted rhythm</span>
+      <span><b>Violas</b> · bars 20–24 · crescendo from <i>p</i> to <i>f</i></span>
+      <span><b>Flute</b> · bar 32 · fermata on the last note</span>
+      <span><b>Strings</b> · bars 40–48 · pizzicato</span>
+    </div>
+    <p class="saylabel sub">And for the whole score:</p>
+    <div class="say" aria-label="Example layout commands">
+      <span>Dynamics 3 pt larger</span>
+      <span>Hide empty staves</span>
+      <span>Bar numbers on every system</span>
     </div>
   </section>
 
