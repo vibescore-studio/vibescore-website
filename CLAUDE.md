@@ -1,7 +1,7 @@
 # Instructions for Claude
 
 ## About the project
-Public website of VibeScore.studio (VIBESCORE PSA), served at https://vibescore.studio via GitHub Pages.
+Public website of VibeScore.studio (VIBESCORE P.S.A.), served at https://vibescore.studio via GitHub Pages.
 This repository is public: everything committed here can be read by anyone.
 
 ## Rules
