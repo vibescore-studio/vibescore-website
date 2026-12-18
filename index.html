@@ -27,10 +27,11 @@ a{color:inherit}
 .hero{position:relative;height:100svh;min-height:560px;background:var(--gap);overflow:hidden}
 #mosaic{position:absolute;inset:-2px}
 .tile{position:absolute;overflow:hidden;background:var(--paper);transition:left 1.1s,top 1.1s,width 1.1s,height 1.1s;transition-timing-function:cubic-bezier(.7,0,.2,1)}
-.face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.face{position:absolute;inset:0;background-color:var(--paper);background-blend-mode:multiply;background-repeat:no-repeat;transition:transform 1.1s cubic-bezier(.7,0,.2,1),filter .8s ease}
 .face.top{z-index:2}.face.under{z-index:1}
 .tile.ink .face{filter:invert(1)}
-.tile.mark::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+.tile::after{content:"";position:absolute;z-index:3;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.tile.mark::after{opacity:.9}
 .card{position:absolute;z-index:5;left:clamp(16px,5vw,64px);bottom:clamp(16px,6vh,64px);max-width:min(640px,calc(100% - 32px));background:#111;color:#f6f3ec;padding:clamp(22px,4vw,44px)}
 .card .brand{font:600 15px/1 Inter,sans-serif;margin-bottom:18px;display:flex;gap:10px;align-items:center}
 .card .brand .dev{font-weight:500;color:#a9a49b;margin-left:6px;padding-left:12px;border-left:1px solid #4a4a4a}
@@ -294,6 +295,16 @@ function shift(){
     t.swap=false;
   },1200);
 }
+// colour hops: every so often one coloured tile fades back to paper and a random
+// paper tile takes the colour, so colour keeps moving around the grid while the
+// share of coloured tiles stays the same
+function hop(){
+  const coloured=tiles.filter(t=>t.el.classList.contains('ink')||t.el.classList.contains('mark'));
+  const plain=tiles.filter(t=>!t.swap&&!coloured.includes(t));
+  if(!plain.length)return;
+  if(coloured.length){const c=pick(coloured);c.el.classList.remove('ink','mark')}
+  pick(plain).el.classList.add(Math.random()<.58?'ink':'mark');
+}
 
 build();
 if(SCORES.length){
@@ -311,6 +322,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)}
 if(!still){
   setInterval(()=>{shift();if(Math.random()<.5)setTimeout(shift,rnd(150,600))},800);
   setInterval(()=>{reshape();if(Math.random()<.6)setTimeout(reshape,rnd(200,500))},650);
+  setInterval(hop,1400);
 }
 
 }
