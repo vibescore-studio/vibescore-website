@@ -6,7 +6,7 @@ Plain static HTML, no build step. Hosted on GitHub Pages from the `main` branch;
 
 ## Structure
 - `index.html` – the landing page (hero score mosaic, product intro, example commands, contact, links).
-- `logo.svg`, `logo-light.svg` – the VibeScore logo (navy for light backgrounds, paper-coloured strokes for the navy title card). Source: `brand/VibeScore-ver-2-bez-tla.svg` in the private `vibescore-docs` repository, cropped to the artwork.
+- `logo.svg`, `logo-light.svg` – the VibeScore logo (navy for light backgrounds, paper-coloured strokes for the navy title card). Source: `brand/VibeScore-v2-navy-transparent.svg` in the private `vibescore-docs` repository, cropped to the artwork.
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png` – site icon and link preview image.
 - `scores/` – web-sized images of original score pages used in the mosaic.
 
