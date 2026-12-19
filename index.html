@@ -73,6 +73,7 @@ footer .wrap{align-items:center}
 footer .legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 footer .flogo{height:34px;width:auto}
 footer .reg{order:3;flex-basis:100%;font-size:13px;letter-spacing:.01em}
+footer .visits::before{content:" · "}
 footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--fg)}
 @media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
 /* phones: a smaller title card so the score mosaic, not black, fills the first screen;
@@ -148,7 +149,7 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:
 <footer>
   <div class="wrap">
     <span class="legal"><img class="flogo" src="logo.svg" alt="VibeScore" width="1701" height="378" loading="lazy">© 2026 VibeScore P.S.A. · Łódź, Poland</span>
-    <span class="reg">VIBESCORE PROSTA SPÓŁKA AKCYJNA · KRS&nbsp;0001285415 · NIP&nbsp;8672268285 · REGON&nbsp;546383290</span>
+    <span class="reg">VIBESCORE PROSTA SPÓŁKA AKCYJNA · KRS&nbsp;0001285415 · NIP&nbsp;8672268285 · REGON&nbsp;546383290<span class="visits" hidden></span></span>
     <nav>
       <a href="https://www.linkedin.com/company/vibescore-studio/" rel="noopener">LinkedIn</a>
       <a href="https://www.instagram.com/vibescore.studio/" rel="noopener">Instagram</a>
@@ -350,6 +351,15 @@ if(!still){
 }
 
 }
+</script>
+<!-- privacy-friendly visit counting (no cookies) with GoatCounter -->
+<script data-goatcounter="https://vibescore.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+// discreet total visit count in the footer; stays hidden if the counter is unavailable
+fetch('https://vibescore.goatcounter.com/counter/TOTAL.json')
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(d=>{const el=document.querySelector('footer .visits');if(d&&d.count){el.textContent=d.count+' visits';el.hidden=false}})
+  .catch(()=>{});
 </script>
 </body>
 </html>
